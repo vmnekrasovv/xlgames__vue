@@ -1,39 +1,7 @@
 <template>
   <div class="page">
     <!-- Header -->
-    <header class="header">
-      <div class="container">
-        <router-link to="/" class="logo"></router-link>
-
-        <div class="header-menu-wrapper">
-          <nav class="header-menu">
-            <router-link to="/servers" class="header-menu__link">Game servers</router-link>
-            <router-link to="/dedicates" class="header-menu__link">Dedicates</router-link>
-            <a href="#VDS" class="header-menu__link">VPS</a>
-            <router-link to="/web-hosting" class="header-menu__link">Web Hosting</router-link>
-            <router-link to="/vpn" class="header-menu__link">VPN</router-link>
-          </nav>
-        </div>
-
-        <div class="header-other" @click="toggleOtherMenu">
-          <span>Other</span>
-          <i class="arrow arrow-bottom"></i>
-
-          <div class="other-menu-wrapper" v-show="isOtherMenuOpen">
-            <nav class="other-menu">
-              <router-link to="/data-center" class="other-menu__link">Data center</router-link>
-              <router-link to="/news-list" class="other-menu__link">News</router-link>
-              <router-link to="/about" class="other-menu__link">About</router-link>
-              <router-link to="/contact" class="other-menu__link">Contact</router-link>
-            </nav>
-          </div>
-        </div>
-
-        <div class="burger" @click="toggleMobileMenu">
-          <span class="burger__element"></span>
-        </div>
-      </div>
-    </header>
+    <HeaderComp />
 
     <!-- Game Servers Section -->
     <section class="section section-servers">
@@ -166,21 +134,11 @@
 
 <script setup>
 import { ref } from 'vue'
+import HeaderComp from './components/HeaderComp.vue'
 import ServerItem from './components/ServerItem.vue'
 import ServiceItem from './components/ServiceItem.vue'
 import NewsItem from './components/NewsItem.vue'
 
-// Состояние меню
-const isOtherMenuOpen = ref(false)
-const toggleOtherMenu = () => {
-  isOtherMenuOpen.value = !isOtherMenuOpen.value
-}
-
-// Мобильное меню
-const isMobileMenuOpen = ref(false)
-const toggleMobileMenu = () => {
-  isMobileMenuOpen.value = !isMobileMenuOpen.value
-}
 
 // Данные для серверов
 const servers = ref([
@@ -258,91 +216,5 @@ const news = ref([
 </script>
 
 <style scoped>
-/* Основные стили компонента */
-.page {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-}
 
-.container {
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 15px;
-}
-
-.section {
-  padding: 60px 0;
-}
-
-.section-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 30px;
-}
-
-.section-title {
-  font-size: 2rem;
-  font-weight: bold;
-}
-
-.x-scroll {
-  display: flex;
-  overflow-x: auto;
-  gap: 20px;
-  padding-bottom: 20px;
-}
-
-/* Дополнительные стили остальных элементов */
-.header-other {
-  position: relative;
-  cursor: pointer;
-}
-
-.other-menu-wrapper {
-  position: absolute;
-  top: 100%;
-  right: 0;
-  background: white;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-  border-radius: 4px;
-  z-index: 10;
-}
-
-.burger {
-  display: none;
-  cursor: pointer;
-}
-
-@media (max-width: 768px) {
-  .burger {
-    display: block;
-  }
-  
-  .header-menu-wrapper,
-  .header-other {
-    display: none;
-  }
-}
-
-.footer {
-  margin-top: auto;
-  background: #f5f5f5;
-  padding: 40px 0 20px;
-}
-
-.footer__first-line {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 40px;
-}
-
-.footer__second-line {
-  display: flex;
-  justify-content: space-between;
-  padding-top: 20px;
-  border-top: 1px solid #ddd;
-}
 </style>
