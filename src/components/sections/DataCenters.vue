@@ -2,7 +2,7 @@
 
   import { ref } from 'vue'
 
-  import DataCenterCard from '@/components/cards/DataCenterCard.vue'
+  import DataCenterCard from '@/components/cards/DataCenter.vue'
 
   const dataCenters = ref([
     { name: 'Data center name', location: 'Location' },

@@ -9,8 +9,8 @@
 </template>
 
 <script setup>
-  import HeaderComp from '@/components/layout/HeaderComp.vue'
-  import FooterComp from '@/components/layout/FooterComp.vue'
+  import HeaderComp from '@/components/layout/Header.vue'
+  import FooterComp from '@/components/layout/Footer.vue'
 </script>
 
 <style scoped>

@@ -2,10 +2,7 @@
 
   import { ref } from 'vue'
 
-  import ServerCard from '@/components/cards/ServerCard.vue'
-  
-  //import AppArrow from '@/components/ui/AppArrow.vue'
-
+  import ServerCard from '@/components/cards/Server.vue'
 
   const servers = ref([
     { 

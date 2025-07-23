@@ -2,7 +2,7 @@
 
   import { ref } from 'vue'
 
-  import ServiceCard from '@/components/cards/ServiceCard.vue'
+  import ServiceCard from '@/components/cards/Service.vue'
 
 
   const services = ref([
