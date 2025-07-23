@@ -1,14 +1,11 @@
 <script setup>
 
   import { ref } from 'vue'
+  import { dataCentersData } from '@/data/data_centers'
 
   import DataCenter from '@/components/cards/DataCenter.vue'
 
-  const dataCenters = ref([
-    { name: 'Data center name', location: 'Location' },
-    { name: 'Data center name', location: 'Location' },
-    { name: 'Data center name', location: 'Location' }
-  ])
+  const dataCenters = ref(dataCentersData)
 
 </script>
 
