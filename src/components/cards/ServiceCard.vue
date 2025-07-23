@@ -1,0 +1,74 @@
+<script setup>
+  
+  defineProps({
+    service: {
+      type: Object,
+      required: true
+    }
+  })
+
+</script>
+
+<template>
+  <div class="services-item">
+    <div class="services-item__title">{{ service.title }}</div>
+    <p class="services-item__text">{{ service.text }}</p>
+    <router-link :to="service.link" class="button button-arrow"></router-link>
+  </div>
+</template>
+
+<style scoped lang="scss">
+  
+  .services-item {
+    
+    padding: 32px 32px 80px;
+    border: 2px solid var(--color-grey-light);
+    border-radius: 16px;
+    width: calc( (100% - 64px) / 3);
+    position: relative;
+    transition: .2s background;
+
+    &:last-child {
+      width: 100%;
+
+      @media (max-width: 1200px) {
+        width: calc( (100% - 32px) / 2);
+      }
+
+      @media (max-width: 768px) {
+        width: 100%;
+      }
+    }
+
+    &:hover {
+      background: var(--color-grey);
+    }
+
+    @media (max-width: 1200px) {
+      width: calc( (100% - 32px) / 2);
+    }
+
+    @media (max-width: 768px) {
+      width: 100%;
+    }
+  
+    &__title {
+      font: var(--text-size-xl);
+      color: #fff;
+      font-weight: 600;
+      margin-bottom: 30px;
+    }
+
+    &__text {
+      font: var(--text-size-l);
+      margin-bottom: 30px;
+    }
+
+    &__button {
+      position: absolute;
+      left: 32px;
+      bottom: 32px;
+    }
+  }
+
+</style>
