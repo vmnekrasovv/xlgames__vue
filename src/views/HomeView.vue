@@ -2,6 +2,7 @@
 
 	import HomeServersSection from '@/components/sections/HomeServersSection.vue'
 	import HomeServicesSection from '@/components/sections/HomeServicesSection.vue'
+	import HomeDataCentersSection from '@/components/sections/HomeDataCentersSection.vue'
 	// ... остальные импорты
 
 </script>
@@ -10,9 +11,9 @@
   
   <HomeServersSection />
   <HomeServicesSection />
+  <HomeDataCentersSection />
 
   <!-- 
-  <HomeDataCenterSection />
   <HomeNewsSection /> -->
   
 </template>
