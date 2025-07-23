@@ -1,20 +1,17 @@
 <script setup>
 
-	import HomeServersSection from '@/components/sections/HomeServersSection.vue'
-	import HomeServicesSection from '@/components/sections/HomeServicesSection.vue'
-	import HomeDataCentersSection from '@/components/sections/HomeDataCentersSection.vue'
-	// ... остальные импорты
+	import Servers from '@/components/sections/Servers.vue'
+	import Services from '@/components/sections/Services.vue'
+	import DataCenters from '@/components/sections/DataCenters.vue'
+	import News from '@/components/sections/News.vue'
 
 </script>
 
 <template>
   
-  <HomeServersSection />
-  <HomeServicesSection />
-  <HomeDataCentersSection />
-
-  <!-- 
-  <HomeNewsSection /> -->
+  <Servers />
+  <Services />
+  <DataCenters />
+  <News />
   
 </template>
-
