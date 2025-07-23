@@ -2,7 +2,7 @@
 
   import { ref } from 'vue'
 
-  import DataCenterCard from '@/components/cards/DataCenter.vue'
+  import DataCenter from '@/components/cards/DataCenter.vue'
 
   const dataCenters = ref([
     { name: 'Data center name', location: 'Location' },
@@ -28,7 +28,7 @@
 
       <div class="section-right">
         <div class="data-center">
-          <DataCenterCard 
+          <DataCenter 
             v-for="dataCenter in dataCenters" 
             :key="dataCenter.id"
             :dataCenter="dataCenter"

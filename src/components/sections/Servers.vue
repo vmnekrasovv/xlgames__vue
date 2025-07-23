@@ -2,7 +2,7 @@
 
   import { ref } from 'vue'
 
-  import ServerCard from '@/components/cards/Server.vue'
+  import Server from '@/components/cards/Server.vue'
 
   const servers = ref([
     { 
@@ -49,7 +49,7 @@
       </div>
       
       <div class="servers x-scroll">
-        <ServerCard 
+        <Server 
           v-for="server in servers"
           :key="server.id"
           :server="server"

@@ -2,7 +2,7 @@
 
   import { ref } from 'vue'
 
-  import ServiceCard from '@/components/cards/Service.vue'
+  import Service from '@/components/cards/Service.vue'
 
 
   const services = ref([
@@ -39,7 +39,7 @@
     <section class="section section-services">
       <div class="container">
         <div class="services">
-          <ServiceCard
+          <Service
             v-for="service in services"
             :key="service.id"
             :service="service"
