@@ -7,26 +7,43 @@
 
   const servers = ref(serversData)
 
+  defineProps({
+    viewType: String
+  })
+
+
 </script>
 
 <template>
-  <section class="section section-servers">
+  <section class="section" :class="viewType == 'section' ? 'section-servers' : 'section-page'">
     <div class="container">
+      
       <div class="section-top">
         <h2 class="section-title">Game servers</h2>
-        <router-link to="/servers" class="section-link">
+        <router-link v-if="viewType == 'section'" to="/servers" class="section-link">
           <span>See all</span>
           <i class="arrow arrow-right"></i>
         </router-link>
       </div>
-      
-      <div class="servers x-scroll">
+
+      <div v-if="viewType == 'page'" class="section__tabs-search">
+        <div class="section-tabs">
+          <div class="section-tabs__tab active" >All</div>
+          <div class="section-tabs__tab" data-tab="popular">Popular</div>
+        </div>
+        <label class="search-label"><input class="search" placeholder="Search" ></label>
+      </div>
+
+      <div class="servers" :class="viewType == 'section' ? 'is-scrollable' : false">
+        
         <Server 
           v-for="server in servers"
           :key="server.id"
           :server="server"
         />
+
       </div>
+      
     </div>
   </section>
 </template>
@@ -46,52 +63,13 @@
     align-items: center;
   }
 
-} /*servers*/
+  &.is-scrollable {
 
-.servers.x-scroll {
+    flex-direction: row;
+    flex-wrap: nowrap;
 
-  flex-direction: row;
-  flex-wrap: nowrap;
-
-  .servers-item {
-    width: 268px;
-    flex: 0 0 268px;
   }
-}  /*servers.x-scroll*/
 
-.servers {
-
-  @media (max-width: 375px) {
-    scrollbar-width: thin;
-    scrollbar-color: var(--color-dark) var(--color-dark);
-  }
-}
-
-/* для Chrome/Edge/Safari */
-.servers::-webkit-scrollbar {
-
-  @media (max-width: 375px) {
-    height: 10px;
-      width: 4px;
-  }
- 
-}
-.servers::-webkit-scrollbar-track {
-
-  @media (max-width: 375px) {
-    background-color: var(--color-dark);
-  }
-  
-}
-
-.servers::-webkit-scrollbar-thumb {
-
-  @media (max-width: 375px) {
-    background-color: var(--color-dark);
-    border-radius: 0px;
-      border: 4px solid var(--color-dark);
-  }
-  
-}
+} 
 
 </style>

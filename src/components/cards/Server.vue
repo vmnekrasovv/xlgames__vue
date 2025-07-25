@@ -80,4 +80,12 @@
     
   } /*item*/
 
+  .servers.is-scrollable {
+
+    .servers-item {
+      width: 268px;
+      flex: 0 0 268px;    
+    }
+  }
+
 </style>

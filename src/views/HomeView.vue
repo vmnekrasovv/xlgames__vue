@@ -9,7 +9,7 @@
 
 <template>
   
-  <Servers />
+  <Servers viewType="section" />
   <Services />
   <DataCenters />
   <News />
