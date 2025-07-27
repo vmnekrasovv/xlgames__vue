@@ -11,6 +11,11 @@ const routes = [
     name: 'servers',
     component: () => import('@/views/ServersView.vue')
   },
+  {
+    path: '/data-centers',
+    name: 'data-centers',
+    component: () => import('@/views/DataCentersView.vue')
+  },
   // // Добавь остальные роуты по аналогии
 ]
 

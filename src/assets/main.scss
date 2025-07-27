@@ -436,7 +436,7 @@ a {
   } /* max-width: 375px */
 }
 
-.hosting {
+.data-centers-features {
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -449,6 +449,7 @@ a {
     display: flex;
     align-items: center;
     gap: 26px;
+    line-height: 1.5;
 
     &::before {
       display: block;

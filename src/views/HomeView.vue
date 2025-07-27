@@ -9,9 +9,13 @@
 
 <template>
   
-  <Servers viewType="section" />
-  <Services />
-  <DataCenters />
-  <News />
+<main class="main-content">
+
+	<Servers viewType="section" />
+	<Services />
+	<DataCenters viewType="section"/>
+	<News />
+	
+</main>
   
 </template>

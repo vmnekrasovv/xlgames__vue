@@ -1,37 +1,73 @@
 <script setup>
 
-  import { ref } from 'vue'
+  import { ref, computed } from 'vue'
   import { dataCentersData } from '@/data/data_centers'
+  import { dataCentersFeaturesData } from '@/data/data_centers_features'
 
   import DataCenter from '@/components/cards/DataCenter.vue'
+  import DataCentersFeature from '@/components/cards/DataCentersFeature.vue'
 
   const dataCenters = ref(dataCentersData)
+  const dataCentersFeatures = ref(dataCentersFeaturesData)
+
+  const props = defineProps({
+    viewType: String
+  })
 
 </script>
 
 <template>
 
-  <!-- Data Center Section -->
-  <section class="section section-data-center">
+  <section 
+    class="section" 
+    :class="viewType == 'section' ? 'section-data-center' : 'section-page'">
+    
     <div class="container">
       
-      <div class="section-left">
+      <div 
+        :class="viewType == 'section' ? 'section-left' : 'section-top'">
+        
         <div class="section-title">Data center</div>
-        <p class="text-size-l">
-          A web hosting service is a type of Internet hosting service that hosts websites for clients, i.e. it offers the facilities required for them to create and maintain a site and makes it accessible on the World Wide Web. Companies providing web hosting services are sometimes called web hosts.
+
+        <p class="text-size-l" v-if="viewType == 'section'">
+          We host our equipment in state-of-the-art data centers around the world, with a minimum Tier 3 rating, ensuring continuous availability of your services with an SLA of 99.982%.
         </p>
-        <router-link to="/data-center" class="button">Learn more</router-link>
+
+        <router-link 
+          v-if="viewType == 'section'"
+          to="/data-centers" 
+          class="button">Learn more
+        </router-link>
       </div>
 
-      <div class="section-right">
+      <p class="section-text" v-if="viewType == 'page'">
+        <span v-if="viewType == 'section'">
+          We host our equipment in state-of-the-art data centers around the world, with a minimum Tier 3 rating, ensuring continuous availability of your services with an SLA of 99.982%.
+        </span>
+        <span v-else>
+          Our hosting equipment is located in modern data centers throughout Europe, Asia and the USA. All data centers are certified to a reliability level of at least Tier-3, which guarantees backup power supply, network infrastructure and the ability to perform maintenance without disconnecting all components of the facility. Offering services worldwide, we give our clients the opportunity to choose the nearest region, guaranteeing minimal ping and network latency.
+        </span>
+      </p>
+
+      <div :class="viewType == 'section' ? 'section-right' : false">
         <div class="data-center">
-          <DataCenter 
+          <DataCenter
             v-for="dataCenter in dataCenters" 
             :key="dataCenter.id"
             :dataCenter="dataCenter"
+            :viewType="viewType"
           />
         </div>
+      </div> <!-- /section-right -->
+
+      <div class="data-centers-features" v-if="viewType == 'page'">
+        <dataCentersFeature 
+          v-for="dataCentersFeature in dataCentersFeatures" 
+          :key="dataCentersFeature.id"
+          :dataCentersFeature="dataCentersFeature"
+        />
       </div>
+
 
     </div>
   </section>
@@ -70,13 +106,21 @@
     }
   }
 
-  .data-center {
+/* page */
 
-    padding: 20px 32px;
-    border: 2px solid var(--color-grey-light);
-      border-radius: 16px;
+  .section-page {
+  
+    margin-bottom: 135px;
+
+    @media (max-width: 576px) {
+      margin-bottom: 80px;
+    }
+
+    .section-text {
+      font: var(--text-size-l);
+      margin-bottom: 45px;
+    }
   }
 
-  
 
 </style>
