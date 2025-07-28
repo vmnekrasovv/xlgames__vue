@@ -13,8 +13,8 @@
 
 	<Servers viewType="section" />
 	<Services />
-	<DataCenters viewType="section"/>
-	<News />
+	<DataCenters viewType="section" />
+	<News viewType="section" />
 	
 </main>
   

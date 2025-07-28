@@ -7,21 +7,30 @@
 
   const news = ref(newsData)
 
+  const props = defineProps({
+    viewType: String
+  })
+
 </script>
 
 <template>
 
- <section class="section section-news">
+ <section class="section" :class="viewType == 'section' ? 'section-news' : 'section-page page-news-list'">
     <div class="container">
+      
       <div class="section-top">
         <div class="section-title">News</div>
-        <router-link to="/news-list" class="section-link">
+        <router-link 
+          to="/news"
+          class="section-link"
+          v-if="viewType == 'section'"
+        >
           <span>See all</span>
           <i class="arrow arrow-right"></i>
         </router-link>
       </div>
       
-      <div class="news x-scroll">
+      <div class="news" :class="viewType == 'section' ? 'is-scrollable' : false">
         <News 
           v-for="newsItem in news" 
           :key="newsItem.id"
@@ -45,57 +54,7 @@
       }
     }
 
-    .news {
-
-      @media (min-width: 451px) and (max-width: 1200px) {
-        scroll-snap-type: x mandatory;
-        overflow-x: scroll;
-        padding-bottom: 20px;
-        gap: 20px;
-      }
-    }
-
-    .news.x-scroll {
-
-      @media (max-width: 450px) {
-        scroll-snap-type: none;
-        overflow: unset;
-      }
-      
-      @media (max-width: 450px) {
-        scrollbar-width: thin;
-        scrollbar-color: var(--color-dark) var(--color-dark);
-      }/* для Chrome/Edge/Safari */
-      
-      &::-webkit-scrollbar {
-
-        @media (max-width: 450px) {
-          height: 10px;
-            width: 4px;
-        }
-       
-      }
-      &::-webkit-scrollbar-track {
-
-        @media (max-width: 450px) {
-          background-color: var(--color-dark);
-        }
-        
-      }
-
-      &::-webkit-scrollbar-thumb {
-
-        @media (max-width: 450px) {
-          background-color: var(--color-dark);
-          border-radius: 0px;
-            border: 4px solid var(--color-dark);
-        }
-        
-      }
-    } /* news.xscroll */
-
   } /* section-news */
-
 
   .news {
 
@@ -108,5 +67,44 @@
     }
 
   } /* news */
+
+
+/* страница списка новостей */
+
+  .page-news-list {
+  
+    .news {
+      flex-wrap: wrap;
+    }
+  }
+
+/* страница детального просмотра новости */
+
+  .page-news {
+
+    .section .container {
+      max-width: 600px;
+
+      .section-title {
+        gap: 32px;
+      }
+    }
+
+    .news-image {
+      display: block;
+      width: 100%;
+      margin-bottom: 32px;
+      border-radius: 16px;
+      height: 264px;
+        object-fit: cover;
+        object-position: top;
+    }
+
+    .news-text {
+      font-size: 14px;
+      line-height: 24px;
+    }
+
+  } /* page-news */
 
 </style>

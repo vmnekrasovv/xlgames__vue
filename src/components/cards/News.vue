@@ -72,3 +72,28 @@
 
 </style>
 
+<style lang="scss">
+  
+  .page-news-list {
+
+    .news {
+
+      &-item {
+        display: block;
+        width: calc(50% - 16px);
+        flex: 0 0 calc(50% - 16px);
+
+        @media (max-width: 576px) {
+          flex: 0 0 100%;
+          width: 100%;
+        }
+
+        &__image {
+          object-position: top;
+        }
+        
+      } /* news-item */
+    } /* news */
+  } /* page-news-list */
+
+</style>

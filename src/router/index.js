@@ -16,6 +16,11 @@ const routes = [
     name: 'data-centers',
     component: () => import('@/views/DataCentersView.vue')
   },
+  {
+    path: '/news',
+    name: 'news',
+    component: () => import('@/views/NewsView.vue')
+  },
   // // Добавь остальные роуты по аналогии
 ]
 
