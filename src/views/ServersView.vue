@@ -5,5 +5,9 @@
 </script>
 
 <template>
-	<Servers viewType="page" />
+	
+	<main class="main-content">
+		<Servers viewType="page" />
+	</main>
+
 </template>
