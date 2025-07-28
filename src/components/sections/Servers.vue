@@ -34,7 +34,7 @@
         <label class="search-label"><input class="search" placeholder="Search" ></label>
       </div>
 
-      <div class="servers" :class="viewType == 'section' ? 'is-scrollable' : false">
+      <div class="servers" :class="viewType == 'section' ? 'is-scrollable-m' : false">
         
         <Server 
           v-for="server in servers"
@@ -63,7 +63,7 @@
     align-items: center;
   }
 
-  &.is-scrollable {
+  &.is-scrollable-m {
 
     flex-direction: row;
     flex-wrap: nowrap;

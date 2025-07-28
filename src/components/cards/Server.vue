@@ -80,7 +80,7 @@
     
   } /*item*/
 
-  .servers.is-scrollable {
+  .servers.is-scrollable-m {
 
     .servers-item {
       width: 268px;
