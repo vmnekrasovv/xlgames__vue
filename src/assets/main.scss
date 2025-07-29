@@ -6,6 +6,10 @@ a {
   color: #fff;
 }
 
+p {
+  margin-bottom: 17px;
+}
+
 .page {
   min-height: 100vh;
   background: var(--color-dark);
@@ -482,7 +486,8 @@ a {
   }
 } /* .is-scrollable-l */
 
-.data-centers-features {
+.data-centers-features,
+.hosting {
   display: flex;
   flex-direction: column;
   gap: 20px;

@@ -10,7 +10,10 @@
 </script>
 
 <template>
-  <router-link :to="server.link" class="servers-item">
+  <router-link
+    :to="{ name: 'server-detail', params: { id: server.id } }" 
+    class="servers-item"
+  >
     <img :src="server.image" :alt="server.title" class="servers-item__image">
     <div class="servers-item__info">
       <div class="servers-item__title">{{ server.title }}</div>
