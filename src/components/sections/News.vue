@@ -78,33 +78,4 @@
     }
   }
 
-/* страница детального просмотра новости */
-
-  .page-news {
-
-    .section .container {
-      max-width: 600px;
-
-      .section-title {
-        gap: 32px;
-      }
-    }
-
-    .news-image {
-      display: block;
-      width: 100%;
-      margin-bottom: 32px;
-      border-radius: 16px;
-      height: 264px;
-        object-fit: cover;
-        object-position: top;
-    }
-
-    .news-text {
-      font-size: 14px;
-      line-height: 24px;
-    }
-
-  } /* page-news */
-
 </style>

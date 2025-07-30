@@ -27,6 +27,12 @@ const routes = [
     name: 'news',
     component: () => import('@/views/NewsView.vue')
   },
+  {
+    path: '/news/:id',
+    name: 'news-detail',
+    component: () => import('@/views/NewsDetailView.vue'),
+    props: true
+  },
   // // Добавь остальные роуты по аналогии
 ]
 

@@ -10,7 +10,10 @@
 </script>
 
 <template>
-  <router-link to="/news" class="news-item">
+  <router-link
+    :to="{ name: 'news-detail', params: { id: news.id } }" 
+    class="news-item"
+  >
     <img :src="news.image" :alt="news.title" class="news-item__image">
     <div class="news-item__info">
       <div class="news-item__title">{{ news.title }}</div>
@@ -50,11 +53,13 @@
 
     &__info {
       position: absolute;
-      bottom: 20px;
-      left: 20px;
-      width: 90%;
-      height: 50px;
+      bottom: 0px;
+      left: 0px;
+      width: 100%;
+      height: 70px;
       color: #fff;
+      padding: 10px 10px 20px 20px;
+      background: rgba(0, 0, 0, 0.7);
     }
 
     &__title {
