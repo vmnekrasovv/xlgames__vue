@@ -1,28 +1,78 @@
 <script setup>
+
+import { ref, onMounted, onUnmounted, watch } from 'vue'
+import Burger from '@/components/ui/Burger.vue'
+
+const isMenuOpen = ref(false)
+const isOtherMenuOpen = ref(false)
+
+const headerMenuWrapperRef = ref(null)
+const otherMenuRef = ref(null)
+const otherMenuWrapperRef = ref(null)
+
+const windowWidth = ref(window.innerWidth)
+
+const setWindowWidth = () => {
+  windowWidth.value = window.innerWidth
+}
+
+const toggleMenu = (state) => {
+  isMenuOpen.value = state
+  document.body.classList.toggle('lock', state)
+}
+
+const toggleOtherMenu = () => {  
+  isOtherMenuOpen.value = !isOtherMenuOpen.value
+}
+
+const handleResize = () => {
+
+  if (windowWidth.value < 769) {
+    isOtherMenuOpen.value = true
+  } else {
+    isMenuOpen.value = false
+    isOtherMenuOpen.value = false
+    document.body.classList.remove('lock')
+  }
   
-  import { ref } from 'vue'
+  moveOtherMenu()
+}
 
-  // Состояние меню
-  const isOtherMenuOpen = ref(false)
-  const toggleOtherMenu = () => {
-    isOtherMenuOpen.value = !isOtherMenuOpen.value
+const moveOtherMenu = () => {
+if (!headerMenuWrapperRef.value || !otherMenuRef.value || !otherMenuWrapperRef.value) return
+  
+  if (windowWidth.value < 769) {
+    headerMenuWrapperRef.value.appendChild(otherMenuRef.value)
+  } else {
+    otherMenuWrapperRef.value.appendChild(otherMenuRef.value)
   }
+}
 
-  // Мобильное меню
-  const isMobileMenuOpen = ref(false)
-  const toggleMobileMenu = () => {
-    isMobileMenuOpen.value = !isMobileMenuOpen.value
+onMounted(() => {
+  window.addEventListener('resize', setWindowWidth)
+  window.addEventListener('load', handleResize)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('resize', setWindowWidth)
+  window.removeEventListener('load', handleResize)
+})
+
+watch(windowWidth, (newWidth, oldWidth) => {
+  if ((newWidth <= 768 && oldWidth > 768) || (newWidth > 768 && oldWidth <= 768)) {
+    handleResize()
   }
+})
 
 </script>
 
 <template>
   
-  <header class="header">
+  <header class="header" :class="{ 'active': isMenuOpen }">
     <div class="container">
       <router-link to="/" class="logo"></router-link>
 
-      <div class="header-menu-wrapper">
+      <div class="header-menu-wrapper" :class="{ 'active': isMenuOpen }" ref="headerMenuWrapperRef">
         <nav class="header-menu">
           <router-link to="/servers" class="header-menu__link">Game servers</router-link>
           <router-link to="/dedicates" class="header-menu__link">Dedicates</router-link>
@@ -36,8 +86,8 @@
         <span>Other</span>
         <i class="arrow arrow-bottom"></i>
 
-        <div class="other-menu-wrapper" v-show="isOtherMenuOpen">
-          <nav class="other-menu">
+        <div class="other-menu-wrapper" ref="otherMenuWrapperRef">
+          <nav class="other-menu" v-show="isOtherMenuOpen" ref="otherMenuRef">
             <router-link to="/data-center" class="other-menu__link">Data center</router-link>
             <router-link to="/news-list" class="other-menu__link">News</router-link>
             <router-link to="/about" class="other-menu__link">About</router-link>
@@ -46,9 +96,11 @@
         </div>
       </div>
 
-      <div class="burger" @click="toggleMobileMenu">
-        <span class="burger__element"></span>
-      </div>
+      <Burger
+        :is-active="isMenuOpen"
+        @toggle="toggleMenu"
+      />
+
     </div>
   </header>
 
@@ -204,7 +256,7 @@
     }  /* header-other */
 
     .other-menu {
-      display: none;
+      // display: none;
       position: absolute;
       top: 30px;
       right: 0;
