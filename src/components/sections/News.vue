@@ -30,7 +30,7 @@
         </router-link>
       </div>
       
-      <div class="news" :class="viewType == 'section' ? 'is-scrollable' : false">
+      <div class="news" :class="viewType == 'section' ? 'is-scrollable-l' : false">
         <News 
           v-for="newsItem in news" 
           :key="newsItem.id"
