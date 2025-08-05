@@ -9,6 +9,8 @@ const isOtherMenuOpen = ref(false)
 const headerMenuWrapperRef = ref(null)
 const otherMenuRef = ref(null)
 const otherMenuWrapperRef = ref(null)
+const headerTermPrivacyRef = ref(null)
+const headerContainerRef = ref(null)
 
 const windowWidth = ref(window.innerWidth)
 
@@ -36,6 +38,7 @@ const handleResize = () => {
   }
   
   moveOtherMenu()
+  moveTermPrivacy()
 }
 
 const moveOtherMenu = () => {
@@ -45,6 +48,16 @@ if (!headerMenuWrapperRef.value || !otherMenuRef.value || !otherMenuWrapperRef.v
     headerMenuWrapperRef.value.appendChild(otherMenuRef.value)
   } else {
     otherMenuWrapperRef.value.appendChild(otherMenuRef.value)
+  }
+}
+
+const moveTermPrivacy = () => {
+if (!headerTermPrivacyRef.value || !headerMenuWrapperRef.value || !headerContainerRef.value) return
+  
+  if (windowWidth.value < 769) {
+    headerMenuWrapperRef.value.appendChild(headerTermPrivacyRef.value)
+  } else {
+    headerContainerRef.value.appendChild(headerTermPrivacyRef.value)
   }
 }
 
@@ -69,7 +82,7 @@ watch(windowWidth, (newWidth, oldWidth) => {
 <template>
   
   <header class="header" :class="{ 'active': isMenuOpen }">
-    <div class="container">
+    <div class="container" ref="headerContainerRef">
       <router-link to="/" class="logo"></router-link>
 
       <div class="header-menu-wrapper" :class="{ 'active': isMenuOpen }" ref="headerMenuWrapperRef">
@@ -94,6 +107,11 @@ watch(windowWidth, (newWidth, oldWidth) => {
             <router-link to="/contact" class="other-menu__link">Contact</router-link>
           </nav>
         </div>
+      </div>
+
+      <div class="terms-privacy header-term-privacy" v-show="isMenuOpen" ref="headerTermPrivacyRef">
+        <a href="#">Terms Of Service</a>
+        <a href="#">Privacy Policy</a>
       </div>
 
       <Burger
