@@ -1,6 +1,7 @@
 export const serversData = [
   { 
     id: "7days",
+    category: "all",
     title: "7 Days",
     price: "Price from $10",
     image: "/images/games/1.jpg",
@@ -32,6 +33,7 @@ export const serversData = [
 
   {
     id: "ark",
+    category: "all",
     title: "Ark Survival Ascended",
     price: "Price from 20$",
     image: "/images/games/2.webp",
@@ -65,6 +67,7 @@ export const serversData = [
 
   {
     id: "arma",
+    category: "popular",
     title: "Arma Reforger",
     price: "Price from 20$",
     image: "/images/games/3.webp",
@@ -97,6 +100,7 @@ export const serversData = [
 
   {
     id: "battlefield4",
+    category: "popular",
     title: "Battlefield 4",
     price: "Price from 8$",
     image: "/images/games/4.webp",

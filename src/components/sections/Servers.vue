@@ -1,14 +1,45 @@
 <script setup>
 
-  import { ref } from 'vue'
+  import { ref, computed } from 'vue'
   import { serversData } from '@/data/servers'
 
   import Server from '@/components/cards/Server.vue'
+  import Filters from '@/components/ui/Filters.vue'
 
   const servers = ref(serversData)
 
   defineProps({
     viewType: String
+  })
+
+  // Пример обработчиков в родителе
+  const activeCategory = ref('all')
+  const searchText = ref('')
+
+  // Обработчики событий из дочернего компонента
+  function handleTabChange(tab) {
+    activeCategory.value = tab
+  }
+
+  function handleSearch(query) {
+    searchText.value = query
+  }
+
+  // Фильтруем серверы
+  const filteredServers = computed(() => {
+    
+    return servers.value.filter(server => {
+      
+      // Проверка по категории
+      const matchesCategory = activeCategory.value === 'all' || server.category === activeCategory.value
+      
+      // Проверка по поисковому запросу
+      const matchesSearch = server.title.toLowerCase().includes(searchText.value.toLowerCase())
+      
+      return matchesCategory && matchesSearch
+
+    })
+
   })
 
 
@@ -26,22 +57,19 @@
         </router-link>
       </div>
 
-      <div v-if="viewType == 'page'" class="section__tabs-search">
-        <div class="section-tabs">
-          <div class="section-tabs__tab active" >All</div>
-          <div class="section-tabs__tab" data-tab="popular">Popular</div>
-        </div>
-        <label class="search-label"><input class="search" placeholder="Search" ></label>
-      </div>
+      <Filters 
+        :viewType="viewType"
+        @tab-change="handleTabChange"
+        @search="handleSearch"
+      />
 
+      <!-- Исправленное отображение серверов -->
       <div class="servers" :class="viewType == 'section' ? 'is-scrollable-m' : false">
-        
         <Server 
-          v-for="server in servers"
+          v-for="server in filteredServers"
           :key="server.id"
           :server="server"
         />
-
       </div>
       
     </div>
