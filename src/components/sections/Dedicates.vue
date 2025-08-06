@@ -22,32 +22,39 @@ const initializeFilters = () => {
   availableCountries.value = [...new Set(dedicates.value.map(item => item.country))]
 }
 
-// Вычисление доступных опций на основе текущих фильтров
 const updateAvailableOptions = () => {
+  // Кешируем данные
+  const allItems = dedicates.value
+  
   // Фильтрация для CPU
-  if (selectedCountry.value) {
-    const countryFiltered = dedicates.value.filter(item => 
-      item.country === selectedCountry.value
-    )
-    availableCPUs.value = ['Any CPU', ...new Set(countryFiltered.map(item => item.cpu))]
-  } else {
-    availableCPUs.value = ['Any CPU', ...new Set(dedicates.value.map(item => item.cpu))]
-  }
+  availableCPUs.value = selectedCountry.value
+    ? ['Any CPU', ...new Set(
+        allItems
+          .filter(item => item.country === selectedCountry.value)
+          .map(item => item.cpu)
+      )]
+    : ['Any CPU', ...new Set(allItems.map(item => item.cpu))]
 
   // Фильтрация для стран
-  if (selectedCPU.value !== 'Any CPU') {
-    const cpuFiltered = dedicates.value.filter(item => 
-      item.cpu === selectedCPU.value
-    )
-    availableCountries.value = [...new Set(cpuFiltered.map(item => item.country))]
-  } else {
-    availableCountries.value = [...new Set(dedicates.value.map(item => item.country))]
-  }
+  availableCountries.value = selectedCPU.value !== 'Any CPU'
+    ? [...new Set(
+        allItems
+          .filter(item => item.cpu === selectedCPU.value)
+          .map(item => item.country)
+      )]
+    : [...new Set(allItems.map(item => item.country))]
 }
 
-// Следим за изменениями фильтров
-watch([selectedCPU, selectedCountry], () => {
-  updateAvailableOptions()
+watch(selectedCountry, (newCountry) => {
+  if (newCountry && !availableCPUs.value.includes(selectedCPU.value)) {
+    selectedCPU.value = 'Any CPU'
+  }
+})
+
+watch(selectedCPU, (newCPU) => {
+  if (newCPU !== 'Any CPU' && !availableCountries.value.includes(selectedCountry.value)) {
+    selectedCountry.value = ''
+  }
 })
 
 // Фильтрация данных для таблицы
@@ -58,6 +65,11 @@ const filteredDedicates = computed(() => {
     return cpuMatch && countryMatch
   })
 })
+
+const resetFilters = () => {
+  selectedCPU.value = 'Any CPU'
+  selectedCountry.value = ''
+}
 
 // Инициализация при монтировании
 initializeFilters()
@@ -88,6 +100,15 @@ initializeFilters()
             :options="availableCountries"
             placeholder="Country"
           />
+
+           <button 
+            v-if="selectedCPU !== 'Any CPU' || selectedCountry"
+            class="button button-reset"
+            @click="resetFilters"
+          >
+            Reset Filters
+          </button>
+
         </div>
 
         <!-- Dynamic Table -->
