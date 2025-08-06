@@ -6,11 +6,11 @@ import CustomSelect from '@/components/ui/CustomSelect.vue'
 
 const dedicates = ref(dedicatesData)
 const selectedCPU = ref('Any CPU')
-const selectedCountry = ref('')
+const selectedCountry = ref('Any Country') // Значение по умолчанию для страны
 
-const props = defineProps({
-  viewType: String
-})
+// Вычисляем активные состояния для селектов
+const isCPUActive = computed(() => selectedCPU.value !== 'Any CPU')
+const isCountryActive = computed(() => selectedCountry.value !== 'Any Country')
 
 // Динамически обновляемые списки для фильтров
 const availableCPUs = ref([])
@@ -19,57 +19,56 @@ const availableCountries = ref([])
 // Инициализация фильтров
 const initializeFilters = () => {
   availableCPUs.value = ['Any CPU', ...new Set(dedicates.value.map(item => item.cpu))]
-  availableCountries.value = [...new Set(dedicates.value.map(item => item.country))]
+  availableCountries.value = ['Any Country', ...new Set(dedicates.value.map(item => item.country))]
 }
 
+// Вычисление доступных опций на основе текущих фильтров
 const updateAvailableOptions = () => {
-  // Кешируем данные
-  const allItems = dedicates.value
-  
   // Фильтрация для CPU
-  availableCPUs.value = selectedCountry.value
-    ? ['Any CPU', ...new Set(
-        allItems
-          .filter(item => item.country === selectedCountry.value)
-          .map(item => item.cpu)
-      )]
-    : ['Any CPU', ...new Set(allItems.map(item => item.cpu))]
+  if (selectedCountry.value !== 'Any Country') {
+    const countryFiltered = dedicates.value.filter(item => 
+      selectedCountry.value === 'Any Country' || item.country === selectedCountry.value
+    )
+    availableCPUs.value = ['Any CPU', ...new Set(countryFiltered.map(item => item.cpu))]
+  } else {
+    availableCPUs.value = ['Any CPU', ...new Set(dedicates.value.map(item => item.cpu))]
+  }
 
   // Фильтрация для стран
-  availableCountries.value = selectedCPU.value !== 'Any CPU'
-    ? [...new Set(
-        allItems
-          .filter(item => item.cpu === selectedCPU.value)
-          .map(item => item.country)
-      )]
-    : [...new Set(allItems.map(item => item.country))]
+  if (selectedCPU.value !== 'Any CPU') {
+    const cpuFiltered = dedicates.value.filter(item => 
+      selectedCPU.value === 'Any CPU' || item.cpu === selectedCPU.value
+    )
+    availableCountries.value = ['Any Country', ...new Set(cpuFiltered.map(item => item.country))]
+  } else {
+    availableCountries.value = ['Any Country', ...new Set(dedicates.value.map(item => item.country))]
+  }
 }
-
-watch(selectedCountry, (newCountry) => {
-  if (newCountry && !availableCPUs.value.includes(selectedCPU.value)) {
-    selectedCPU.value = 'Any CPU'
-  }
-})
-
-watch(selectedCPU, (newCPU) => {
-  if (newCPU !== 'Any CPU' && !availableCountries.value.includes(selectedCountry.value)) {
-    selectedCountry.value = ''
-  }
-})
 
 // Фильтрация данных для таблицы
 const filteredDedicates = computed(() => {
   return dedicates.value.filter(item => {
     const cpuMatch = selectedCPU.value === 'Any CPU' || item.cpu === selectedCPU.value
-    const countryMatch = !selectedCountry.value || item.country === selectedCountry.value
+    const countryMatch = selectedCountry.value === 'Any Country' || item.country === selectedCountry.value
     return cpuMatch && countryMatch
   })
 })
 
-const resetFilters = () => {
-  selectedCPU.value = 'Any CPU'
-  selectedCountry.value = ''
-}
+// Следим за изменениями фильтров
+watch([selectedCPU, selectedCountry], () => {
+  updateAvailableOptions()
+  
+  // Сброс зависимых фильтров при изменении
+  if (selectedCountry.value !== 'Any Country' && 
+      !availableCPUs.value.includes(selectedCPU.value)) {
+    selectedCPU.value = 'Any CPU'
+  }
+  
+  if (selectedCPU.value !== 'Any CPU' && 
+      !availableCountries.value.includes(selectedCountry.value)) {
+    selectedCountry.value = 'Any Country'
+  }
+})
 
 // Инициализация при монтировании
 initializeFilters()
@@ -92,22 +91,16 @@ initializeFilters()
             v-model="selectedCPU"
             :options="availableCPUs"
             placeholder="Any CPU"
+            :active="isCPUActive"
           />
 
           <!-- Country Filter -->
           <CustomSelect 
             v-model="selectedCountry"
             :options="availableCountries"
-            placeholder="Country"
+            placeholder="Any Country"
+            :active="isCountryActive"
           />
-
-           <button 
-            v-if="selectedCPU !== 'Any CPU' || selectedCountry"
-            class="button button-reset"
-            @click="resetFilters"
-          >
-            Reset Filters
-          </button>
 
         </div>
 
@@ -144,6 +137,28 @@ initializeFilters()
     </div>
   </section>
 </template>
+
+<style lang="scss">
+.dedicates__selects {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  
+  .button--outline {
+    background: transparent;
+    border: 1px solid var(--color-orange);
+    color: var(--color-orange);
+    padding: 8px 16px;
+    margin-left: auto;
+    
+    &:hover {
+      background: var(--color-orange);
+      color: white;
+    }
+  }
+}
+</style>
 
 <style lang="scss">
 .text-center {

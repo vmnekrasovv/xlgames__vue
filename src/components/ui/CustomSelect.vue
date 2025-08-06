@@ -1,11 +1,12 @@
 <!-- components/CustomSelect.vue -->
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { ref, onMounted, onBeforeUnmount, computed, defineProps, defineEmits } from 'vue'
 
 const props = defineProps({
   modelValue: String,
   options: Array,
-  placeholder: String
+  placeholder: String,
+  active: Boolean // Добавляем проп для активного состояния
 })
 
 const emit = defineEmits(['update:modelValue'])
@@ -36,6 +37,11 @@ const closeOnClickOutside = (event) => {
   }
 }
 
+// Вычисляем отображаемое значение
+const displayValue = computed(() => {
+  return props.modelValue || props.placeholder
+})
+
 onMounted(() => {
   window.addEventListener('click', closeOnClickOutside)
 })
@@ -49,12 +55,13 @@ onBeforeUnmount(() => {
   <div 
     ref="selectElement"
     class="select input"
-    :class="{ open: isOpen }"
+    :class="{ open: isOpen, 'select--active': active  }"
   >
     <div class="select__backdrop" data-type="backdrop" v-if="isOpen"></div>
     <div class="select__input" data-type="input" @click="toggle">
       <span class="select__value" data-type="value">
-        {{ modelValue || placeholder }}
+        <!-- {{ modelValue || placeholder }} -->
+        {{ displayValue }}
       </span>
       <i 
         data-type="arrow" 
@@ -80,6 +87,11 @@ onBeforeUnmount(() => {
 </template>
 
 <style lang="scss">
+  
+  .select--active {
+    border: 2px solid var(--color-orange);
+  }
+
   .select {
   position: relative;
   z-index: 3;
