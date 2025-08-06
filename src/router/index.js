@@ -37,6 +37,11 @@ const routes = [
     path: '/dedicates',
     name: 'dedicates',
     component: () => import('@/views/DedicatesView.vue')
+  },
+  {
+    path: '/about-us',
+    name: 'about-us',
+    component: () => import('@/views/AboutUsView.vue')
   }
   // // Добавь остальные роуты по аналогии
 ]

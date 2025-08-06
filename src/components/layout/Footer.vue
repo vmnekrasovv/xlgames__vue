@@ -35,7 +35,7 @@
 
             <div class="footer-menu__column">
               <router-link to="/news" class="footer-menu__link">News</router-link>
-              <router-link to="/about" class="footer-menu__link">About</router-link>
+              <router-link to="/about-us" class="footer-menu__link">About</router-link>
               <router-link to="/contact" class="footer-menu__link">Contact</router-link>
             </div>
           </nav>
