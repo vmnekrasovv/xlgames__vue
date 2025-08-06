@@ -30,11 +30,11 @@
             <div class="footer-menu__column">
               <router-link to="/web-hosting" class="footer-menu__link">Web Hosting</router-link>
               <router-link to="/vpn" class="footer-menu__link">VPN</router-link>
-              <router-link to="/data-center" class="footer-menu__link">Data center</router-link>
+              <router-link to="/data-centers" class="footer-menu__link">Data center</router-link>
             </div>
 
             <div class="footer-menu__column">
-              <router-link to="/news-list" class="footer-menu__link">News</router-link>
+              <router-link to="/news" class="footer-menu__link">News</router-link>
               <router-link to="/about" class="footer-menu__link">About</router-link>
               <router-link to="/contact" class="footer-menu__link">Contact</router-link>
             </div>

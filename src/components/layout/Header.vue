@@ -101,8 +101,8 @@ watch(windowWidth, (newWidth, oldWidth) => {
 
         <div class="other-menu-wrapper" ref="otherMenuWrapperRef">
           <nav class="other-menu" v-show="isOtherMenuOpen" ref="otherMenuRef">
-            <router-link to="/data-center" class="other-menu__link">Data center</router-link>
-            <router-link to="/news-list" class="other-menu__link">News</router-link>
+            <router-link to="/data-centers" class="other-menu__link">Data center</router-link>
+            <router-link to="/news" class="other-menu__link">News</router-link>
             <router-link to="/about" class="other-menu__link">About</router-link>
             <router-link to="/contact" class="other-menu__link">Contact</router-link>
           </nav>
