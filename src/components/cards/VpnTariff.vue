@@ -54,7 +54,7 @@
 
     &__price {
       flex: 1;
-      font: 13px/15px 'Inter';
+      font: 15px/17px 'Inter';
       text-align: center;
       margin-bottom: 32px;
     }
@@ -69,7 +69,7 @@
     }
 
     &__discount {
-      font: var(--text-size-s);
+      font: var(--text-size-m);
       margin-bottom: 20px;
       text-align: center;
       color: var(--color-orange);

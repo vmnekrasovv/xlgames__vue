@@ -147,9 +147,10 @@ watch(windowWidth, (newWidth, oldWidth) => {
     }
 
     &-menu {
-
+      max-width: 600px;
+      margin: auto;
       display: flex;
-      justify-content: center;
+      justify-content: space-evenly;
       gap: 32px;
       flex: 1;
       transition: .2s gap;
@@ -166,6 +167,7 @@ watch(windowWidth, (newWidth, oldWidth) => {
         gap: 10px;
         flex: 0;
         padding-top: 25px;
+        margin: unset;
       }
 
       &-wrapper {
