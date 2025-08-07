@@ -75,10 +75,7 @@ initializeFilters()
 </script>
 
 <template>
-  <section 
-    class="section" 
-    :class="viewType == 'section' ? 'section-dedicates' : 'section-page'"
-  >
+  <section class="section section-page">
     <div class="container">
 
       <div class="section-top">
@@ -87,7 +84,7 @@ initializeFilters()
 
       <div class="dedicates">
         <p class="dedicates__text">
-          A dedicated hosting service, dedicated server, or managed hosting service is a type of Internet hosting in which the client leases an entire server not shared with anyone else. This is more flexible than shared hosting, as organizations have full control over the server(s), including choice of operating system, hardware, etc.
+          Dedicated servers powered by Intel Core and AMD Ryzen processors are available in US (New York, Miami, Los Angeles), Europe (Germany, France, Finland, Great Britain, Poland), Canada and CIS regions, optimized for gaming. Configurations include both non-overclocked setups and overclocked setups with liquid cooling for unmatched performance. The dedicated server service provides a physical server exclusively for one client. It is ideal for high-load projects requiring maximum single-thread performance and for projects that prefer not to share resources with others. By renting a dedicated server from XLGAMES.GG, you gain full remote access to the machine as well as a convenient control panel for managing game servers.
         </p>
 
         <div class="dedicates__selects">
@@ -114,7 +111,7 @@ initializeFilters()
           <thead>
             <tr>
               <th>CPU</th>
-              <th>Server type</th>
+              <th>GHz</th>
               <th>Memory</th>
               <th>Hard drive</th>
               <th>Country</th>
@@ -129,13 +126,6 @@ initializeFilters()
               :key="dedicated.id" 
               :dedicated="dedicated"
             />
-            
-            <!-- Сообщение, если нет результатов -->
-            <tr v-if="filteredDedicates.length === 0">
-              <td colspan="7" class="text-center">
-                No servers found with selected filters
-              </td>
-            </tr>
           </tbody>
         </table>
       </div>
@@ -144,6 +134,14 @@ initializeFilters()
 </template>
 
 <style lang="scss">
+
+.dedicates {
+  tr th,
+  tr td {
+    text-align: center;
+  }
+}
+
 .dedicates__selects {
   display: flex;
   gap: 12px;

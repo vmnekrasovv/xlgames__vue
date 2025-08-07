@@ -14,7 +14,7 @@
 <template>
  <tr>
    <td>{{ dedicated.cpu }}</td>
-    <td>{{ dedicated.serverType }}</td>
+    <td>{{ dedicated.ghz }}</td>
     <td>{{ dedicated.memory }}</td>
     <td>{{ dedicated.hardDrive}}</td>
     <td>{{ dedicated.country }}</td>

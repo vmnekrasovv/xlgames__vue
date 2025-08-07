@@ -9,7 +9,7 @@ export const servicesData = [
     id: 2,
     title: 'VPS servers',
     text: 'A dedicated hosting service, dedicated server, or managed hosting service is a type of Internet hosting in which the client leases an entire server not shared with anyone else.',
-    link: '#vps'
+    link: '/vps'
   },
   {
     id: 3,
