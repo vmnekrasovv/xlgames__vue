@@ -24,7 +24,7 @@
             <div class="footer-menu__column">
               <router-link to="/servers" class="footer-menu__link">Game servers</router-link>
               <router-link to="/dedicates" class="footer-menu__link">Dedicates</router-link>
-              <a href="#" class="footer-menu__link">VPS</a>
+              <router-link to="/vps" class="footer-menu__link">VPS</router-link>
             </div>
 
             <div class="footer-menu__column">

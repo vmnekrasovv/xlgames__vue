@@ -89,7 +89,7 @@ watch(windowWidth, (newWidth, oldWidth) => {
         <nav class="header-menu">
           <router-link to="/servers" class="header-menu__link">Game servers</router-link>
           <router-link to="/dedicates" class="header-menu__link">Dedicates</router-link>
-          <a href="#VDS" class="header-menu__link">VPS</a>
+          <router-link to="/vps" class="header-menu__link">VPS</router-link>
           <router-link to="/web-hosting" class="header-menu__link">Web Hosting</router-link>
           <router-link to="/vpn" class="header-menu__link">VPN</router-link>
         </nav>

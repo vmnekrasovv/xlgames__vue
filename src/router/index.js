@@ -52,6 +52,11 @@ const routes = [
     path: '/vpn',
     name: 'vpn',
     component: () => import('@/views/VpnView.vue')
+  },
+  {
+    path: '/vps',
+    name: 'vps',
+    component: () => import('@/views/VpsView.vue')
   }
   // // Добавь остальные роуты по аналогии
 ]
