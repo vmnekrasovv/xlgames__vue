@@ -10,11 +10,11 @@
 </script>
 
 <template>
-  <div class="services-item">
+  <router-link :to="service.link" class="services-item" >
     <div class="services-item__title">{{ service.title }}</div>
     <p class="services-item__text">{{ service.text }}</p>
-    <router-link :to="service.link" class="button button-arrow"></router-link>
-  </div>
+    <button class="button button-arrow" />
+  </router-link>
 </template>
 
 <style scoped lang="scss">
