@@ -18,7 +18,7 @@
 
 				<div class="news-container">
 					
-					<img src="/images/about-us.webp" alt="" class="news-image">
+					<img src="/images/about-us-2.webp" alt="" class="news-image">
 
 					<p class="news-text">We are just gamers who created a platform for hosting game servers. Why? Here is our story...</p>
 					<p class="news-text">In 2014, we were playing the popular shooter BF4. We also rented servers from hosting companies. Everything seemed fine, but we often faced problems with server lags. Despite the big money, the server performance left much to be desired. Later, when BF4 introduced servers with a 60Hz tickrate, lags became an integral part of servers, especially those hosting 64 players. It became almost impossible to play on such servers, which forced us to reduce the tickrate to 30Hz to reduce frequent lags. We just wanted to play, but we couldn’t, because at that time there was no company capable of providing a stable gameplay without lags on a 64-player server with a 60Hz tickrate. What could we do in such a situation? The right choice was to create our own hosting platform! We started learning about servers, how they work, why they lag, and what it takes to fix lag. It all started with this game, marking the beginning of our journey.</p>
@@ -50,7 +50,7 @@
 	.news-image {
       display: block;
       width: 100%;
-      margin-bottom: 15px;
+      margin-bottom: 30px;
       border-radius: 16px;
       height: 350px;
         object-fit: cover;
