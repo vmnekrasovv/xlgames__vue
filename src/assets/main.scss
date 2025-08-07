@@ -1,5 +1,12 @@
 @import './base.css';
 
+
+h2 {
+  font: var(--text-size-xl);
+  font-weight: 700;
+  margin-bottom: 50px;
+}
+
 a {
   text-decoration: none;
   transition: .2s;

@@ -1,12 +1,14 @@
 <script setup>
 
-  import { ref, computed } from 'vue'
+  import { ref } from 'vue'
   import { vpnData } from '@/data/vpn'
+  import { vpnTariffsData } from '@/data/vpn_tariffs'
 
   import Vpn from '@/components/cards/Vpn.vue'
-
+  import VpnTariff from '@/components/cards/VpnTariff.vue'
+ 
   const vpn = ref(vpnData)
-
+  const vpnTariffs = ref(vpnTariffsData)
 
 </script>
 
@@ -41,7 +43,15 @@
 
       <h2>Tariffs</h2>
 
-    </div>
+      <div class="vpn-tariffs is-scrollable-m">
+        <VpnTariff 
+          v-for="vpnTariff in vpnTariffs"
+          :key="vpnTariff.id"
+          :vpnTariff="vpnTariff"
+        />
+      </div>
+
+    </div> <!-- /container -->
   </section>
 
 </template>
@@ -52,6 +62,18 @@
     border: none;
     padding: 0;
     margin-bottom: 52px;
+  }
+
+
+  .vpn-tariffs {
+
+    display: flex;
+    gap: 32px;
+
+    @media (max-width: 375px) {
+      flex-wrap: wrap;
+    }
+
   }
 
 </style>

@@ -1,6 +1,6 @@
 <script setup>
 	
-	import VPN from '@/components/sections/VPN.vue'
+	import VPN from '@/components/sections/Vpn.vue'
 
 </script>
 
