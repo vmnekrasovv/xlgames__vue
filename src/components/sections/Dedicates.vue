@@ -80,9 +80,14 @@ initializeFilters()
     :class="viewType == 'section' ? 'section-dedicates' : 'section-page'"
   >
     <div class="container">
+
+      <div class="section-top">
+        <div class="section-title">Dedicates servers</div>
+      </div>
+
       <div class="dedicates">
         <p class="dedicates__text">
-          <!-- Текст описания -->
+          A dedicated hosting service, dedicated server, or managed hosting service is a type of Internet hosting in which the client leases an entire server not shared with anyone else. This is more flexible than shared hosting, as organizations have full control over the server(s), including choice of operating system, hardware, etc.
         </p>
 
         <div class="dedicates__selects">

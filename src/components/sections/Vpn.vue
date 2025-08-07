@@ -18,7 +18,7 @@
     
     <div class="container">
       
-      <div class="section section-top">
+      <div class="section-top">
         
         <h1 class="section-title">VPN - for gamers</h1>
 
