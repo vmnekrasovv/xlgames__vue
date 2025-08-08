@@ -50,7 +50,7 @@
     <div class="container">
       
       <div class="section-top">
-        <h2 class="section-title">Game servers</h2>
+        <div class="section-title">Game servers</div>
         <router-link v-if="viewType == 'section'" to="/servers" class="section-link">
           <span>See all</span>
           <i class="arrow arrow-right"></i>
