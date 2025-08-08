@@ -104,7 +104,7 @@ watch(windowWidth, (newWidth, oldWidth) => {
             <router-link to="/data-centers" class="other-menu__link">Data center</router-link>
             <router-link to="/news" class="other-menu__link">News</router-link>
             <router-link to="/about-us" class="other-menu__link">About</router-link>
-            <router-link to="/contact" class="other-menu__link">Contact</router-link>
+            <router-link to="/contacts" class="other-menu__link">Contacts</router-link>
           </nav>
         </div>
       </div>
