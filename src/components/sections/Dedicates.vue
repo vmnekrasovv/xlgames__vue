@@ -270,6 +270,14 @@ initializeFilters()
       height: 32px;
       padding: 0;
 
+      border-color: transparent;
+
+      &:hover {
+         border-color: var(--color-orange);
+         background: transparent;
+         color: var(--color-orange);
+      }
+
       @media (max-width: 990px) {
         width: 90px;
         height: 30px;
